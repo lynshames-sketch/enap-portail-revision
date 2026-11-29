@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portail Central de Révision ENAP — Wayground & NotebookLM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --card: #15192b;
+      --card-hover: #1c223a;
+      --border: rgba(255,255,255,0.09);
+      --text: #f3f5ff;
+      --muted: #9ca6c9;
+      --primary: #8b5cf6;
+      --secondary: #06b6d4;
+      --accent: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #1e1b4b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(6,182,212,0.12));
+      border: 1px solid rgba(139,92,246,0.35);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+    .sub { color: var(--muted); font-size: 0.96rem; }
+    .transversal-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.05rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: all 0.2s;
+    }
+    .btn-pill:hover { background: rgba(139,92,246,0.3); border-color: var(--primary); transform: translateY(-1px); }
+    h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.3rem;
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+    }
+    .app-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+    .course-tag {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: rgba(139,92,246,0.22);
+      color: #c4b5fd;
+      border: 1px solid rgba(139,92,246,0.4);
+    }
+    .app-title { font-size: 1.12rem; font-weight: 700; margin-top: 0.45rem; }
+    .app-stats { font-size: 0.84rem; color: var(--muted); }
+    .btn-launch {
+      display: block;
+      text-align: center;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(139,92,246,0.35);
+      transition: transform 0.18s;
+    }
+    .btn-launch:hover { transform: translateY(-2px); }
+    .nb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+    .nb-chip {
+      display: flex;
+      flex-direction: column;
+      padding: 0.45rem 0.6rem;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.76rem;
+      transition: all 0.15s;
+    }
+    .nb-chip:hover { background: rgba(6,182,212,0.16); border-color: var(--secondary); }
+    .nb-code { font-weight: 800; color: #67e8f9; font-size: 0.74rem; }
+    .nb-name { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nb-cnt { font-size: 0.68rem; color: #a7f3d0; margin-top: 0.1rem; }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .deadline-card {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.15rem;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .deadline-card.urgent { border-left-color: var(--rose); }
+    .d-date { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: #fda4af; }
+    .d-title { font-size: 1rem; font-weight: 700; margin: 0.25rem 0; }
+    .d-desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .d-link { font-size: 0.82rem; font-weight: 700; color: #67e8f9; text-decoration: none; }
+    .course-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .course-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .badge-code {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.18);
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-right: 0.5rem;
+    }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .btn-nb {
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      background: rgba(6,182,212,0.16);
+      border: 1px solid rgba(6,182,212,0.4);
+      color: #67e8f9;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+    .btn-nb:hover { background: rgba(6,182,212,0.28); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Portail Central de Révision ENAP</h1>
+        <p class="sub">Accès en un clic à vos 3 applications Wayground, vos 42 carnets NotebookLM (lynshames@gmail.com) et votre calendrier d’échéances.</p>
+      </div>
+      <div class="transversal-bar">
+        <a class="btn-pill" href="https://notebooklm.google.com/notebook/82a57ebf-b5e7-4586-b12c-97599cde4599?authuser=lynshames@gmail.com" target="_blank" rel="noopener">✍️ Carnet Steven Pinker (Style & Impact)</a>
+        <a class="btn-pill" href="https://notebooklm.google.com/notebook/776b0741-d50d-4e57-bd6f-be0e5639f9d9?authuser=lynshames@gmail.com" target="_blank" rel="noopener">🧠 Carnet Taxonomie de Bloom (UQTR)</a>
+        <a class="btn-pill" href="https://notebooklm.google.com/?authuser=lynshames@gmail.com" target="_blank" rel="noopener">📚 Accueil NotebookLM</a>
+      </div>
+    </header>
+
+    <h2>⏰ Échéances prioritaires à réviser (Décembre 2026)</h2>
+    <div class="timeline">
+      <div class="deadline-card urgent">
+        <div class="d-date">Jeudi 3 décembre 2026 (23 h 59) • 5 %</div>
+        <div class="d-title">ENP7147 — Quiz 3 (Modules 6 à 10)</div>
+        <div class="d-desc">Transcription (McLellan), analyse verticale/horizontale (Gaudet & Robert, Lejeune), Hsieh & Shannon, focus group (Boutin) et critères de Tracy.</div>
+        <a class="d-link" href="https://lynshames-sketch.github.io/enp7147-wayground-revision/" target="_blank">Lancer le Quiz M06-M10 →</a>
+      </div>
+      <div class="deadline-card">
+        <div class="d-date">Dimanche 13 décembre 2026 (23 h 59) • 40 %</div>
+        <div class="d-title">ENP7132 (ENP7312) — TP2 Devis d’évaluation</div>
+        <div class="d-desc">Max. 8 pages annexes incluses : modèle logique (2 pts), cadre/approche (4 pts), matrice d’évaluation (12 pts), méthodes et limites (11 pts), échéancier/budget (6 pts).</div>
+        <a class="d-link" href="https://lynshames-sketch.github.io/enp7132-wayground-revision/" target="_blank">Ouvrir Wayground & Labo Pinker TP2 →</a>
+      </div>
+      <div class="deadline-card">
+        <div class="d-date">Lundi 14 décembre 2026 (23 h 59) • 35 %</div>
+        <div class="d-title">ENP7147 — TP4 Analyse horizontale (20 entretiens)</div>
+        <div class="d-desc">Codage transversal des 20 entretiens sur la consommation responsable, typologies, extraits de verbatim et réponse à la question d’évaluation.</div>
+        <a class="d-link" href="https://notebooklm.google.com/notebook/0e991317-4e1a-4a82-aa7f-b386a0e3f229?authuser=lynshames@gmail.com" target="_blank">Interroger les 20 entretiens dans REF →</a>
+      </div>
+      <div class="deadline-card">
+        <div class="d-date">Mi-décembre • 30 % | 17 & 21 décembre • 30 %</div>
+        <div class="d-title">ENP7333 (Éval. 4) & ENP7915 (Oral + Rapport AFE)</div>
+        <div class="d-desc">Énoncé de politique publique et plan de mise en œuvre (ENP7333) ; présentation de 10 min (17 déc.) et rapport final sur l’AFE (21 déc., ENP7915).</div>
+        <a class="d-link" href="https://lynshames-sketch.github.io/enp7333-wayground-revision/" target="_blank">Ouvrir Wayground ENP7333 →</a>
+      </div>
+    </div>
+
+    <h2>🎮 Vos 3 applications de révision Wayground et leurs 33 carnets par module</h2>
+    <div class="apps-grid">
+      <div class="app-card">
+        <div>
+          <div class="app-head">
+            <span class="course-tag">ENP7147 • Automne 2026</span>
+          </div>
+          <div class="app-title">Méthodes qualitatives en évaluation de programmes</div>
+          <div class="app-stats">64 questions (Fisher-Yates) • 36 cartes mémoire • Labo Pinker TP1-TP4 • 134 sources NotebookLM</div>
+        </div>
+        <a class="btn-launch" href="https://lynshames-sketch.github.io/enp7147-wayground-revision/" target="_blank" rel="noopener">Lancer l’application Wayground ENP7147 ↗</a>
+        <div>
+          <div class="app-stats" style="margin-bottom:0.3rem;font-weight:600;">Accès direct aux 11 carnets NotebookLM par module :</div>
+          <div class="nb-grid">
+            <a class="nb-chip" href="https://notebooklm.google.com/notebook/0e991317-4e1a-4a82-aa7f-b386a0e3f229?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - Références, Évaluations (TP1 à TP4) & Ressources NVivo"><span class="nb-code">REF</span><span class="nb-name">Références, Évaluations (TP1 à TP4) & Ress</span><span class="nb-cnt">65 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/e58516eb-51a9-4c3d-94d6-e9444cd9e82f?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M01 : La planification d'une évaluation qualitative"><span class="nb-code">M01</span><span class="nb-name">La planification d'une évaluation qualitat</span><span class="nb-cnt">8 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/0f8d0135-79ba-4d29-8554-12816fd9039c?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M02 : Le choix d'une technique de collecte qualitative"><span class="nb-code">M02</span><span class="nb-name">Le choix d'une technique de collecte quali</span><span class="nb-cnt">5 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/a2f32a66-4155-4e63-a51e-7ab33979b19e?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M03 : La recension des documents"><span class="nb-code">M03</span><span class="nb-name">La recension des documents</span><span class="nb-cnt">6 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/c617eec9-2a87-4e41-ac80-1a2805278503?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M04 : L'entretien de recherche : individus et groupes"><span class="nb-code">M04</span><span class="nb-name">L'entretien de recherche : individus et gr</span><span class="nb-cnt">11 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/6f81c4c7-4fc3-4d1d-9a23-ba14cd7ec36d?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M05 : L'observation"><span class="nb-code">M05</span><span class="nb-name">L'observation</span><span class="nb-cnt">6 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/f20dc976-057b-4ccd-9943-42fa52ba6cf0?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M06 : La préparation des données qualitatives pour l'analyse"><span class="nb-code">M06</span><span class="nb-name">La préparation des données qualitatives po</span><span class="nb-cnt">4 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/39c204ba-3a17-4fca-b93f-b69a335ce2b0?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M07 : L'analyse verticale des données qualitatives"><span class="nb-code">M07</span><span class="nb-name">L'analyse verticale des données qualitativ</span><span class="nb-cnt">6 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/2c5f7af0-145e-4b28-a83d-61f2927e0fc4?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M08 : L'analyse horizontale des données qualitatives"><span class="nb-code">M08</span><span class="nb-name">L'analyse horizontale des données qualitat</span><span class="nb-cnt">10 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/f6261e9d-3c8b-47f5-af18-ccabca3f5e35?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M09 : L'interprétation et la présentation des résultats"><span class="nb-code">M09</span><span class="nb-name">L'interprétation et la présentation des ré</span><span class="nb-cnt">7 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/0fbe152f-9828-4645-8c45-b5e69c1f3602?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7147 - M10 : Éthique et qualité de la démarche de recherche qualitative"><span class="nb-code">M10</span><span class="nb-name">Éthique et qualité de la démarche de reche</span><span class="nb-cnt">6 src</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div>
+          <div class="app-head">
+            <span class="course-tag">ENP7132 / ENP7312 • Automne 2026</span>
+          </div>
+          <div class="app-title">Principes, processus et méthodes d’évaluation des programmes publics</div>
+          <div class="app-stats">61 questions (Fisher-Yates) • 36 cartes mémoire • Labo Pinker TP1, Examen & TP2 • 37 sources NotebookLM</div>
+        </div>
+        <a class="btn-launch" href="https://lynshames-sketch.github.io/enp7132-wayground-revision/" target="_blank" rel="noopener">Lancer l’application Wayground ENP7132 ↗</a>
+        <div>
+          <div class="app-stats" style="margin-bottom:0.3rem;font-weight:600;">Accès direct aux 11 carnets NotebookLM par module :</div>
+          <div class="nb-grid">
+            <a class="nb-chip" href="https://notebooklm.google.com/notebook/09722658-1a48-401f-ae01-6a79b6ceabdb?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 (ENP7312) - Références, Devis d'évaluation (TP1-TP2) & Cas d'examen"><span class="nb-code">REF</span><span class="nb-name">Références, Devis d'évaluation (TP1-TP2) &</span><span class="nb-cnt">5 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/c7e83c7d-6bce-4aef-9f74-3294abe77006?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M01 : Introduction à l'évaluation : définitions et principes de base"><span class="nb-code">M01</span><span class="nb-name">Introduction à l'évaluation : définitions </span><span class="nb-cnt">5 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/7c79dd74-f3a5-40bd-810b-f5c06b37fe54?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M02 : La fonction d'évaluation dans les administrations publiques"><span class="nb-code">M02</span><span class="nb-name">La fonction d'évaluation dans les administ</span><span class="nb-cnt">4 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/4b0dd88c-118f-45f3-91c8-79c7a5fe3db2?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M03 : Définir l'objet de l'évaluation (Modèle logique & Évaluabilité)"><span class="nb-code">M03</span><span class="nb-name">Définir l'objet de l'évaluation (Modèle lo</span><span class="nb-cnt">9 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/a95a58ec-902b-4385-924c-ab8b72a96180?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M04 : Cadres théoriques et paradigmes en évaluation"><span class="nb-code">M04</span><span class="nb-name">Cadres théoriques et paradigmes en évaluat</span><span class="nb-cnt">3 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/0f43c206-8a5f-4fff-8a95-439d326ddab2?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M05 : Principales approches et types d'évaluation (Besoins & Implantation)"><span class="nb-code">M05</span><span class="nb-name">Principales approches et types d'évaluatio</span><span class="nb-cnt">4 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/e48f0776-39a5-4edc-b05e-785b6f949151?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M06 : Approches d'évaluation des effets et évaluation participative"><span class="nb-code">M06</span><span class="nb-name">Approches d'évaluation des effets et évalu</span><span class="nb-cnt">2 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/29aadde9-06db-4175-88d6-c2da8537b8c4?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M07 : Questions d'évaluation, indicateurs, seuils et évaluation économique"><span class="nb-code">M07</span><span class="nb-name">Questions d'évaluation, indicateurs, seuil</span><span class="nb-cnt">1 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/958d9ebe-b9ce-45ad-82cc-5ced5c1f9a4e?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M08 : Collecte de données quantitatives, qualitatives et devis causaux"><span class="nb-code">M08</span><span class="nb-name">Collecte de données quantitatives, qualita</span><span class="nb-cnt">2 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/4300507a-2223-49d8-b6d6-555314f0b3a3?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M09 : Planification, gestion des projets et intégration des parties prenantes"><span class="nb-code">M09</span><span class="nb-name">Planification, gestion des projets et inté</span><span class="nb-cnt">1 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/7c81f30a-b2c8-45ca-9dfd-12384dcdda7b?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7132 - M10 : Rôles, éthique (SCÉ), rapport, utilisation et évaluation réaliste"><span class="nb-code">M10</span><span class="nb-name">Rôles, éthique (SCÉ), rapport, utilisation</span><span class="nb-cnt">1 src</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div>
+          <div class="app-head">
+            <span class="course-tag">ENP7333 • Automne 2026</span>
+          </div>
+          <div class="app-title">Conception et mise en œuvre des politiques publiques</div>
+          <div class="app-stats">60 questions (Fisher-Yates) • 32 cartes mémoire • Labo Pinker Éval. 1-4 • 146 sources NotebookLM</div>
+        </div>
+        <a class="btn-launch" href="https://lynshames-sketch.github.io/enp7333-wayground-revision/" target="_blank" rel="noopener">Lancer l’application Wayground ENP7333 ↗</a>
+        <div>
+          <div class="app-stats" style="margin-bottom:0.3rem;font-weight:600;">Accès direct aux 11 carnets NotebookLM par module :</div>
+          <div class="nb-grid">
+            <a class="nb-chip" href="https://notebooklm.google.com/notebook/42234051-b2f5-45d0-a481-f82ee6c2967b?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - Références, Évaluations & Politiques (MAPAQ & Aide féministe)"><span class="nb-code">REF</span><span class="nb-name">Références, Évaluations & Politiques (MAPA</span><span class="nb-cnt">31 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/9f7ccefc-32e5-4ab2-986f-645ba3907de5?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M00 : Introduction - Le cycle des politiques publiques"><span class="nb-code">M00</span><span class="nb-name">Le cycle des politiques publiques</span><span class="nb-cnt">2 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/86bbc52b-b84c-4701-87af-4396a88a7df7?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M01 : Les caractéristiques des politiques publiques"><span class="nb-code">M01</span><span class="nb-name">Les caractéristiques des politiques publiq</span><span class="nb-cnt">8 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/61d7b4a0-50fb-4bb7-89c9-3c6c49c8bb25?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M02 : Les problèmes ou enjeux publics"><span class="nb-code">M02</span><span class="nb-name">Les problèmes ou enjeux publics</span><span class="nb-cnt">9 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/1f7ec92a-2558-4d18-87de-13b0a7499220?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M03 : Les niveaux d'action publique"><span class="nb-code">M03</span><span class="nb-name">Les niveaux d'action publique</span><span class="nb-cnt">7 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/63a36b08-80c5-433b-928c-742578c4c623?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M04 : Les acteurs, instruments et institutions"><span class="nb-code">M04</span><span class="nb-name">Les acteurs, instruments et institutions</span><span class="nb-cnt">19 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/9f3ac56f-96c0-4a7a-9b16-02ff358080e5?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M05 : Le processus de prise de décision"><span class="nb-code">M05</span><span class="nb-name">Le processus de prise de décision</span><span class="nb-cnt">21 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/0607be04-08e2-4651-9753-71688539184e?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M06 : Les techniques d'analyse"><span class="nb-code">M06</span><span class="nb-name">Les techniques d'analyse</span><span class="nb-cnt">11 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/f3dcf6a6-1477-4a82-8939-15e1258d4e3e?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M07 : L'énoncé de politique publique et le plan de mise en oeuvre"><span class="nb-code">M07</span><span class="nb-name">L'énoncé de politique publique et le plan </span><span class="nb-cnt">21 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/b41e8b2b-e7d1-4fa7-9b74-0f341a21da3d?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M08 : Les canaux de diffusion d'une politique publique"><span class="nb-code">M08</span><span class="nb-name">Les canaux de diffusion d'une politique pu</span><span class="nb-cnt">6 src</span></a>
+<a class="nb-chip" href="https://notebooklm.google.com/notebook/b345decb-3d9f-44a8-a98a-317d5d9fe5c3?authuser=lynshames@gmail.com" target="_blank" rel="noopener" title="ENP7333 - M09 : Les effets réels et symboliques et l'évaluation"><span class="nb-code">M09</span><span class="nb-name">Les effets réels et symboliques et l'évalu</span><span class="nb-cnt">11 src</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>🗂️ Vos 7 autres cours ENAP archivés et connectés à NotebookLM</h2>
+    <div class="course-list">
+      
+    <div class="course-row">
+      <div>
+        <span class="badge-code">ENP7915</span>
+        <strong>ENP7915 - Séminaire de synthèse (Automne 2026 - V. Nicolini)</strong>
+        <div class="meta">26 fichiers archivés localement • 23 sources dans NotebookLM</div>
+      </div>
+      <div class="row-actions">
+        <a class="btn-nb" href="https://notebooklm.google.com/notebook/dc97c1c2-7b6d-4aa3-9c6c-82f7e318c8d4?authuser=lynshames@gmail.com" target="_blank" rel="noopener">Ouvrir dans NotebookLM ↗</a>
+      </div>
+    </div>
+    
+    <div class="course-row">
+      <div>
+        <span class="badge-code">ENP7303</span>
+        <strong>ENP7303 - Management des organisations publiques (M01 à M11 - R. Giguère)</strong>
+        <div class="meta">83 fichiers archivés localement • 48 sources dans NotebookLM</div>
+      </div>
+      <div class="row-actions">
+        <a class="btn-nb" href="https://notebooklm.google.com/notebook/3a2c6e0f-01d5-4047-b8fd-4151fd593e03?authuser=lynshames@gmail.com" target="_blank" rel="noopener">Ouvrir dans NotebookLM ↗</a>
+      </div>
+    </div>
+    
+    <div class="course-row">
+      <div>
+        <span class="badge-code">ENP7332</span>
+        <strong>ENP7332 - Gestion par résultats (Notes GPR 01 à 08, Modules 8-9 & Plan d'expertise - J. Desbiens)</strong>
+        <div class="meta">33 fichiers archivés localement • 27 sources dans NotebookLM</div>
+      </div>
+      <div class="row-actions">
+        <a class="btn-nb" href="https://notebooklm.google.com/notebook/5759dbcf-d70d-4b5d-9232-a8c9a59e1042?authuser=lynshames@gmail.com" target="_blank" rel="noopener">Ouvrir dans NotebookLM ↗</a>
+      </div>
+    </div>
+    
+    <div class="course-row">
+      <div>
+        <span class="badge-code">ENP7505</span>
+        <strong>ENP7505 - Principes et enjeux de l'administration publique (J. Bourgault)</strong>
+        <div class="meta">11 fichiers archivés localement • 10 sources dans NotebookLM</div>
+      </div>
+      <div class="row-actions">
+        <a class="btn-nb" href="https://notebooklm.google.com/notebook/df67214f-73d1-4c75-929b-5d0d1cd1cbae?authuser=lynshames@gmail.com" target="_blank" rel="noopener">Ouvrir dans NotebookLM ↗</a>
+      </div>
+    </div>
+    
+    <div class="course-row">
+      <div>
+        <span class="badge-code">ENP7351</span>
+        <strong>ENP7351 - Méthodes de recherche et analyse de données (Cours 1 à 12 & TP1-TP4 - S. Lefrançois)</strong>
+        <div class="meta">26 fichiers archivés localement • 24 sources dans NotebookLM</div>
+      </div>
+      <div class="row-actions">
+        <a class="btn-nb" href="https://notebooklm.google.com/notebook/e0bf92e9-d367-4e2c-ab0d-0dffc10d68c2?authuser=lynshames@gmail.com" target="_blank" rel="noopener">Ouvrir dans NotebookLM ↗</a>
+      </div>
+    </div>
+    
+    <div class="course-row">
+      <div>
+        <span class="badge-code">ENP7011</span>
+        <strong>ENP7011 - Analyse statistique en administration publique (Modules 1 à 12, Devoirs & Examen final)</strong>
+        <div class="meta">36 fichiers archivés localement • 19 sources dans NotebookLM</div>
+      </div>
+      <div class="row-actions">
+        <a class="btn-nb" href="https://notebooklm.google.com/notebook/c67b9f7a-36f1-4925-acc9-6d6148237af1?authuser=lynshames@gmail.com" target="_blank" rel="noopener">Ouvrir dans NotebookLM ↗</a>
+      </div>
+    </div>
+    
+    <div class="course-row">
+      <div>
+        <span class="badge-code">ENP7139</span>
+        <strong>ENP7139 - Méthodes statistiques d'évaluation de programmes (Notes, Stata, Labo ECR/CIS & Examens)</strong>
+        <div class="meta">57 fichiers archivés localement • 48 sources dans NotebookLM</div>
+      </div>
+      <div class="row-actions">
+        <a class="btn-nb" href="https://notebooklm.google.com/notebook/8137605a-4dc3-40ae-af00-df1a4478cd22?authuser=lynshames@gmail.com" target="_blank" rel="noopener">Ouvrir dans NotebookLM ↗</a>
+      </div>
+    </div>
+    
+    </div>
+  </div>
+</body>
+</html>
